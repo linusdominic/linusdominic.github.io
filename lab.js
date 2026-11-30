@@ -10,7 +10,7 @@
 //  House style: no em-dashes, no bold inside body copy.
 // ─────────────────────────────────────────────────────────────
 
-import { chart, tooltips } from "./charts.js?v=20261128b";
+import { chart, tooltips } from "./charts.js?v=20261201";
 
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
 const GITHUB = "https://github.com/linusdominic/";
@@ -247,6 +247,13 @@ export const PROJECTS = [
     tries: ["open open-lending-data"],
   },
   {
+    repo: "jobscout", prog: "jobscout", kind: "none", tier: "more",
+    what: "A local job search assistant that scores LinkedIn postings, tailors your resume to each, and fills Easy Apply forms.",
+    metric: "35% to 90%", label: "ATS keyword match on one real posting, two pages",
+    caveat: "One posting measured. Applying is macOS and Chrome only.",
+    tries: ["open jobscout"],
+  },
+  {
     repo: "nosql-for-data-engineers", prog: "nosql", kind: "none", tier: "big",
     what: "A course in NoSQL for data engineers who know SQL, with a local lesson studio wired to five real databases.",
     metric: "48 exercises", label: "checked live against MongoDB, Redis, Cassandra, DynamoDB and Neo4j",
@@ -357,7 +364,7 @@ const project = (name) => PROJECTS.find((p) => p.repo === name || p.prog === nam
 
 function listing() {
   const rows = PROJECTS.map((p) => `  <span class="v">${p.prog.padEnd(11)}</span>${KIND[p.kind]}  ${esc(p.metric.padEnd(17))} ${esc(p.repo)}`);
-  return `<span class="k">Seventeen projects.</span> Type a program name to see what it can do here.
+  return `<span class="k">Eighteen projects.</span> Type a program name to see what it can do here.
 ${rows.join("\n")}
 
   <span class="lab-kind live">live</span>      the project's own Python, unmodified, running in your browser
@@ -433,6 +440,7 @@ const HANDLERS = {
   hmda: (args, say) => say(describe(project("hmda"))),
   nosql: (args, say) => say(describe(project("nosql"))),
   drills: (args, say) => say(describe(project("drills"))),
+  jobscout: (args, say) => say(describe(project("jobscout"))),
 };
 
 async function live(line, prog, say) {
@@ -503,7 +511,7 @@ export function renderProof(target) {
   }).join("");
 }
 
-// Order on the page: the four featured, the nine with a chart, then the four others.
+// Order on the page: the four featured, the nine with a chart, then the five others.
 const ORDER = [...tier("big"), ...tier("compact"), ...tier("more")];
 const index = (p) => `P-${pad(ORDER.indexOf(p) + 1)}`;
 const top = (p) => `<div class="tile-top"><span class="tile-idx">${index(p)}</span>${KIND[p.kind]}</div>`;

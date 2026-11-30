@@ -433,7 +433,7 @@ kbd {
 .legend-line { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 24px; font-size: 13.5px; color: var(--ink-3); }
 .legend-line > span { display: inline-flex; align-items: center; gap: 9px; }
 
-/* ── bento: all fourteen ─────────────────────────────────── */
+/* ── bento: all eighteen ─────────────────────────────────── */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
 .tile {
   position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0;
@@ -443,7 +443,8 @@ kbd {
 .tile:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
 .tile-feature { grid-column: span 6; overflow: hidden; padding-bottom: 0; }
 .tile-compact { grid-column: span 4; }
-.tile-cta     { grid-column: 1 / -1; }
+/* The strip takes nine columns and the first small tile the other three; the last four small tiles fill the next row. */
+.tile-cta     { grid-column: span 9; }
 .tile-small   { grid-column: span 3; }
 .tile-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .tile-idx { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-3); }
@@ -950,9 +951,10 @@ a.contact-card:hover .go { color: var(--accent); transform: translate(2px, -2px)
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .tagline { max-width: 34ch; }
   .tile-feature, .tile-compact { grid-column: span 6; }
-  .tile-cta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tile-cta { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tile-cta .cta-a { grid-column: 1 / -1; }
   .tile-small { grid-column: span 6; }
+  .bento > .tile-small:last-child { grid-column: 1 / -1; }  /* five small tiles: the odd one takes a full row */
   .lab-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "console" "hints"; }
   .console { position: static; }
   .console-hints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
