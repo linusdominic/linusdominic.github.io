@@ -10,7 +10,7 @@
 //  House style: no em-dashes, no bold inside body copy.
 // ─────────────────────────────────────────────────────────────
 
-import { chart, tooltips } from "./charts.js?v=20261201";
+import { chart, tooltips } from "./charts.js?v=20261201b";
 
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
 const GITHUB = "https://github.com/linusdominic/";
@@ -254,6 +254,13 @@ export const PROJECTS = [
     tries: ["open jobscout"],
   },
   {
+    repo: "local-rag-workbench", prog: "ragbench", kind: "none", tier: "more",
+    what: "Local question answering over two AWS guides on pgvector and llama.cpp, and a harness in which Claude Opus 5.5 coaches the 3B answer model.",
+    metric: "44.3% to 57.5%", label: "test accuracy after coaching; the target was 90%",
+    caveat: "One teaching run. 106 test questions, written for the repo.",
+    tries: ["open local-rag-workbench"],
+  },
+  {
     repo: "nosql-for-data-engineers", prog: "nosql", kind: "none", tier: "big",
     what: "A course in NoSQL for data engineers who know SQL, with a local lesson studio wired to five real databases.",
     metric: "48 exercises", label: "checked live against MongoDB, Redis, Cassandra, DynamoDB and Neo4j",
@@ -364,7 +371,7 @@ const project = (name) => PROJECTS.find((p) => p.repo === name || p.prog === nam
 
 function listing() {
   const rows = PROJECTS.map((p) => `  <span class="v">${p.prog.padEnd(11)}</span>${KIND[p.kind]}  ${esc(p.metric.padEnd(17))} ${esc(p.repo)}`);
-  return `<span class="k">Eighteen projects.</span> Type a program name to see what it can do here.
+  return `<span class="k">Nineteen projects.</span> Type a program name to see what it can do here.
 ${rows.join("\n")}
 
   <span class="lab-kind live">live</span>      the project's own Python, unmodified, running in your browser
@@ -441,6 +448,7 @@ const HANDLERS = {
   nosql: (args, say) => say(describe(project("nosql"))),
   drills: (args, say) => say(describe(project("drills"))),
   jobscout: (args, say) => say(describe(project("jobscout"))),
+  ragbench: (args, say) => say(describe(project("ragbench"))),
 };
 
 async function live(line, prog, say) {
@@ -511,7 +519,7 @@ export function renderProof(target) {
   }).join("");
 }
 
-// Order on the page: the four featured, the nine with a chart, then the five others.
+// Order on the page: the four featured, the nine with a chart, then the six others.
 const ORDER = [...tier("big"), ...tier("compact"), ...tier("more")];
 const index = (p) => `P-${pad(ORDER.indexOf(p) + 1)}`;
 const top = (p) => `<div class="tile-top"><span class="tile-idx">${index(p)}</span>${KIND[p.kind]}</div>`;
